@@ -21,6 +21,12 @@ Deployment is automated by [GitHub Actions](https://github.com/pjorgens/resume/a
 - [Make](https://www.gnu.org/software/make/)
 - [j2cli](https://github.com/kolypto/j2cli)
 ## Commands
+- **Install dependencies**;
+  ```bash
+  sudo apt-get update -y
+  sudo apt upgrade -y
+  sudo apt-get install latexmk texlive-xetex texlive-fonts-extra -y
+  ```
 - **Build the resume**:
   ```bash
   make resume
