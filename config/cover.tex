@@ -1,0 +1,75 @@
+% --------------------------
+% Cover letter accent styles
+% --------------------------
+
+\usepackage[skins]{tcolorbox} % For gradient boxes (also loads tikz)
+
+% Accent colors (light and dark themes)
+\ifthenelse{\value{light}=1}
+  {
+    \definecolor{bannerstart}{RGB}{110,208,228} % banner gradient, left
+    \definecolor{bannerend}  {RGB}{50, 102,180} % banner gradient, right
+    \definecolor{boxborder}  {RGB}{120,170,215} % box outline
+    \definecolor{boxtop}     {RGB}{248,251,254} % box gradient, top
+    \definecolor{boxmid}     {RGB}{180,210,236} % box gradient, deepest point
+    \definecolor{boxbottom}  {RGB}{208,226,242} % box gradient, bottom
+    \definecolor{titlecolor} {RGB}{0,  20, 145} % box heading
+  }
+  {
+    \definecolor{bannerstart}{RGB}{70, 165,190}
+    \definecolor{bannerend}  {RGB}{35, 75, 140}
+    \definecolor{boxborder}  {RGB}{70, 120,165}
+    \definecolor{boxtop}     {RGB}{34, 40, 47}
+    \definecolor{boxmid}     {RGB}{36, 70, 102}
+    \definecolor{boxbottom}  {RGB}{34, 57, 80}
+    \definecolor{titlecolor} {RGB}{120,205,240}
+  }
+
+% Vertical box gradient, deepest about three quarters of the way down
+% (tikz shows the 25bp-75bp range, measured from the bottom)
+\pgfdeclareverticalshading{boxshading}{100bp}{
+  color(0bp)=(boxbottom);
+  color(25bp)=(boxbottom);
+  color(37bp)=(boxmid);
+  color(75bp)=(boxtop);
+  color(100bp)=(boxtop)
+}
+
+% Gradient box
+\newtcolorbox{gradientbox}{
+  enhanced,
+  interior style={shading=boxshading},
+  colframe=boxborder,
+  coltext=.,
+  halign=flush left,
+  boxrule=0.6pt,
+  arc=4pt,
+  left=12pt, right=12pt, top=12pt, bottom=12pt,
+  before skip=16pt, after skip=16pt,
+  before upper={\setlength{\parskip}{8pt}},
+}
+
+% Heading inside a gradient box
+\newcommand{\boxtitle}[1]{{\centering\Large\ceraproblack\color{titlecolor}#1\par}}
+
+% Page banner: slim on the left, curving down to a deeper block on the right
+\newcommand{\bannerslim}{28pt}
+\newcommand{\bannerdeep}{104pt}
+\newcommand{\footerheight}{12pt}
+\AddToShipoutPictureBG{%
+  \AtPageLowerLeft{%
+    \begin{tikzpicture}[inner sep=0pt, outer sep=0pt]
+      \useasboundingbox (0,0) rectangle (\paperwidth,\paperheight);
+      \shade[left color=bannerstart, right color=bannerend]
+        (0,\paperheight)
+        -- (0,\paperheight-\bannerslim)
+        -- (\paperwidth-165pt,\paperheight-\bannerslim)
+        .. controls +(50pt,0) and +(-50pt,0) ..
+        (\paperwidth-75pt,\paperheight-\bannerdeep)
+        -- (\paperwidth,\paperheight-\bannerdeep)
+        -- (\paperwidth,\paperheight) -- cycle;
+      \shade[left color=bannerstart, right color=bannerend]
+        (0,0) rectangle (\paperwidth,\footerheight);
+    \end{tikzpicture}%
+  }%
+}
